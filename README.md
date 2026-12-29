@@ -1,29 +1,52 @@
-# Welcome to your Lovable project
+# CollabO
 
-This project was built with [Lovable](https://lovable.dev).
+CollabO helps developers find projects that match their skills and meet people to build with. Project owners can publish open roles, review collaboration requests, and manage their teams.
 
-## Build with Lovable
+**Project status** — Frontend demo. The app uses sample data and keeps changes in memory until you refresh the page. Sign-in is simulated. Use fictional credentials.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Run locally
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+Install [Node.js](https://nodejs.org/) and [Bun](https://bun.sh/), then run the following commands with access to the private repository.
+
+```sh
+git clone https://github.com/KodeSociety/collabO.git
+cd collabO
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open the local URL printed by Vite. The demo runs without a backend or API credentials.
+
+## Try the collaboration flow
+
+1. Open **Explore Projects** and filter by technology, difficulty, or project status.
+2. Sign in to the demo, open a project with an available spot, and select **Join Project**.
+3. Write a short introduction. Open **Requests** to review or withdraw the sent request.
+4. Create your own project. The demo adds a sample incoming request so you can try accepting or declining it.
+5. Check **My Projects** and the dashboard to see how your workspace changed.
+
+You can also browse developer profiles, follow people, and edit your own skills, interests, and availability.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+The frontend uses React, TypeScript, TanStack Start, TanStack Router, Tailwind CSS, and shadcn/ui.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+| Command | Purpose |
+| --- | --- |
+| `bun run dev` | Start the development server |
+| `bun run build` | Create a production build |
+| `bun run preview` | Preview the build locally |
+| `bun run lint` | Check the source with ESLint |
+| `bun run test` | Run the Vitest suite |
 
-## Built with
+| Directory | Contents |
+| --- | --- |
+| [src/routes](src/routes) | File-based routes and page components |
+| [src/components/collabo](src/components/collabo) | Shared views, authentication forms, and session state |
+| [src/components/ui](src/components/ui) | Reusable interface components |
+| [src/lib](src/lib) | Demo records, discovery filters, validation, and utilities |
+| [src/test](src/test) | Test setup and test files |
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Backend integration
+
+Start with the [backend handoff](docs/backend-handoff.md) for screen requirements, access rules, and a two-account walkthrough. The [OpenAPI specification](docs/openapi.json) describes the proposed API. The [release review](docs/release-review.md) tracks outstanding work before launch.
